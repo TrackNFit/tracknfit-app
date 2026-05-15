@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set row</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .set-card { background:#fff; border-radius:18px; box-shadow:0 8px 24px rgba(10,10,11,0.08); overflow:hidden; }
+  .set-head { display:flex; align-items:center; justify-content:space-between; padding:14px 18px 8px; }
+  .ex-name { font-size:16px; font-weight:700; }
+  .ex-prev { font-family:var(--tnf-font-mono); font-size:12px; color:var(--tnf-fg-4); }
+  .set-row { display:grid; grid-template-columns: 28px 60px 1fr 1fr 36px; align-items:center; gap:10px; padding:10px 18px; border-top:1px solid rgba(10,10,11,0.06); }
+  .set-row.done { background: rgba(52,199,89,0.06); }
+  .set-num { font-family:var(--tnf-font-mono); font-size:13px; font-weight:600; color:var(--tnf-fg-3); }
+  .set-tag { padding:3px 8px; border-radius:6px; font-size:10.5px; font-weight:700; letter-spacing:0.04em; }
+  .tag-w { background: var(--tnf-warning-soft); color:#A56000; }
+  .tag-n { background: var(--tnf-surface-2); color: var(--tnf-fg-3); }
+  .set-val { font-family:var(--tnf-font-mono); font-size:16px; font-weight:600; color:var(--tnf-fg-1); }
+  .set-val-unit { font-size:11px; color:var(--tnf-fg-4); margin-left:3px; }
+  .check { width:28px; height:28px; border-radius:50%; background:#34C759; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .check.empty { background: var(--tnf-surface-2); }
+  .check svg { width:16px; height:16px; }
+</style>
+</head>
+<body style="background:#FAFAFB;">
+<div class="tnf-card-pad">
+  <div class="set-card">
+    <div class="set-head">
+      <div class="ex-name">Bench press</div>
+      <div class="ex-prev">prev · 5×5 · 90 kg</div>
+    </div>
+    <div class="set-row done">
+      <div class="set-num">1</div>
+      <span class="set-tag tag-w">WARM</span>
+      <div class="set-val">60.0<span class="set-val-unit">kg</span></div>
+      <div class="set-val">8<span class="set-val-unit">reps</span></div>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg></div>
+    </div>
+    <div class="set-row done">
+      <div class="set-num">2</div>
+      <span class="set-tag tag-n">SET</span>
+      <div class="set-val">92.5<span class="set-val-unit">kg</span></div>
+      <div class="set-val">5<span class="set-val-unit">reps</span></div>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

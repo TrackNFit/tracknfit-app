@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badges & chips</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .b { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600; font-family:var(--tnf-font-sans); }
+  .b-success { background: rgba(52,199,89,0.14); color:#1E8F3C; }
+  .b-danger  { background: rgba(255,59,48,0.12); color:#C8261D; }
+  .b-info    { background: rgba(10,132,255,0.12); color:#0260C8; }
+  .b-neutral { background: var(--tnf-surface-2); color: var(--tnf-fg-2); }
+  .b-pr      { background: var(--tnf-gradient-perf); color:#fff; padding:6px 12px; box-shadow: 0 6px 16px rgba(255,45,85,0.30); }
+  .b-warmup  { background: var(--tnf-warning-soft); color:#A56000; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; background:var(--tnf-surface-2); color:var(--tnf-fg-2); font-size:13px; font-weight:500; }
+  .chip.on { background: var(--tnf-fg-1); color:#fff; }
+</style>
+</head>
+<body>
+<div class="tnf-card-pad">
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="b b-pr">PR</span>
+      <span class="b b-success">↑ 14%</span>
+      <span class="b b-danger">↓ 1.1 kg</span>
+      <span class="b b-info">142 bpm</span>
+      <span class="b b-warmup">Warmup</span>
+      <span class="b b-neutral">Dropset</span>
+      <span class="b b-neutral">Superset</span>
+      <span class="b b-neutral">AMRAP</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="chip on">Chest</span>
+      <span class="chip">Shoulders</span>
+      <span class="chip">Triceps</span>
+      <span class="chip">Back</span>
+      <span class="chip">Legs</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

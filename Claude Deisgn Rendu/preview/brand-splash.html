@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splash screen</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  @keyframes breathe { 0%,100% { transform: scale(1); opacity:1;} 50% { transform: scale(1.04); opacity:0.85; } }
+  .splash-logo { animation: breathe 2.4s ease-in-out infinite; }
+</style>
+</head>
+<body style="background:#000;">
+<div style="min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:32px 20px;">
+  <img src="../assets/tracknfit_logo_white.png" alt="TrackNFit" class="splash-logo" style="height:160px;">
+  <div style="display:flex; gap:6px; margin-top:8px;">
+    <div style="width:6px; height:6px; border-radius:50%; background:#FF2D55;"></div>
+    <div style="width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.25);"></div>
+    <div style="width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.25);"></div>
+  </div>
+</div>
+</body>
+</html>

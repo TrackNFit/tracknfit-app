@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab bar</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .tabbar { display:flex; align-items:center; justify-content:space-around; padding:10px 12px 14px; background:rgba(255,255,255,0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-top:1px solid rgba(10,10,11,0.06); border-radius: 18px; box-shadow: 0 8px 24px rgba(10,10,11,0.08); }
+  .tab { display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 6px; color: var(--tnf-fg-4); font-size:10.5px; font-weight:600; flex:1; }
+  .tab.on { color: var(--tnf-fg-1); }
+  .tab svg { width:24px; height:24px; }
+  .tab-fab { width:52px; height:52px; border-radius:50%; background:var(--tnf-gradient-perf); display:flex; align-items:center; justify-content:center; color:#fff; box-shadow: 0 10px 24px rgba(255,45,85,0.36); margin-top:-12px; }
+  .tab-fab svg { width:26px; height:26px; }
+</style>
+</head>
+<body style="background:linear-gradient(180deg, #FFF 0%, #FAFAFB 100%);">
+<div class="tnf-card-pad">
+  <div class="tabbar">
+    <div class="tab on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+      Home
+    </div>
+    <div class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+      Calendar
+    </div>
+    <div class="tab-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v3M12 9v8M17 5v12"/></svg>
+      Analytics
+    </div>
+    <div class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      Profile
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field-label { font-size:12px; font-weight:600; color:var(--tnf-fg-3); letter-spacing:0.04em; text-transform:uppercase; }
+  .input { width:100%; padding:14px 16px; border-radius:12px; background:var(--tnf-surface-2); border:1px solid transparent; font-family:var(--tnf-font-sans); font-size:16px; color:var(--tnf-fg-1); outline:none; }
+  .input:focus, .input.focused { background:#fff; border-color:rgba(10,10,11,0.18); box-shadow: 0 0 0 2px rgba(255,45,85,0.30); }
+  .input.error { border-color:#FF3B30; box-shadow: 0 0 0 2px rgba(255,59,48,0.20); }
+  .num { font-family:var(--tnf-font-mono); font-size:28px; font-weight:600; text-align:center; padding:14px; letter-spacing:-0.02em; }
+</style>
+</head>
+<body>
+<div class="tnf-card-pad">
+  <div style="display:grid; grid-template-columns: 1.4fr 1.4fr 0.8fr; gap:14px;">
+    <div class="field"><div class="field-label">Email</div><input class="input" value="you@tracknfit.app" /></div>
+    <div class="field"><div class="field-label">Password</div><input class="input focused" type="password" value="••••••••••" /></div>
+    <div class="field"><div class="field-label">Weight (kg)</div><input class="input num" value="92.5" /></div>
+  </div>
+</div>
+</body>
+</html>

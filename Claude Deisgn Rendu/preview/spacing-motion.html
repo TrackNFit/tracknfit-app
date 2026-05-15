@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion / easing</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .motion-row { display:flex; align-items:center; gap:14px; height:32px; }
+  .motion-track { position:relative; flex:1; height:6px; background:var(--tnf-surface-2); border-radius:3px; overflow:hidden; }
+  .motion-bar { position:absolute; top:0; left:0; height:100%; width:30%; border-radius:3px; background:var(--tnf-gradient-perf); }
+  .motion-label { width:160px; font-size:12px; color:var(--tnf-fg-2); font-family:var(--tnf-font-mono); }
+  .motion-dur { width:64px; font-size:11px; color:var(--tnf-fg-4); text-align:right; font-family:var(--tnf-font-mono); }
+  @keyframes ios-slide { 0% { transform: translateX(0); } 100% { transform: translateX(233%); } }
+  @keyframes ios-fast { 0%,100% { transform: translateX(0); } 50% { transform: translateX(233%); } }
+  @keyframes ios-spring { 0% { transform: translateX(0); } 100% { transform: translateX(233%); } }
+  .b-fast { animation: ios-fast 1.4s cubic-bezier(0.32,0.72,0,1) infinite; }
+  .b-base { animation: ios-fast 2.2s cubic-bezier(0.32,0.72,0,1) infinite; }
+  .b-slow { animation: ios-fast 3.4s cubic-bezier(0.16,1,0.3,1) infinite; }
+  .b-spring { animation: ios-fast 2.6s cubic-bezier(0.5,1.4,0.4,1) infinite; }
+</style>
+</head>
+<body>
+<div class="tnf-card-pad">
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <div class="motion-row"><div class="motion-label">ease-ios fast</div><div class="motion-track"><div class="motion-bar b-fast"></div></div><div class="motion-dur">140ms</div></div>
+    <div class="motion-row"><div class="motion-label">ease-ios base</div><div class="motion-track"><div class="motion-bar b-base"></div></div><div class="motion-dur">240ms</div></div>
+    <div class="motion-row"><div class="motion-label">ease-out slow</div><div class="motion-track"><div class="motion-bar b-slow"></div></div><div class="motion-dur">420ms</div></div>
+    <div class="motion-row"><div class="motion-label">spring</div><div class="motion-track"><div class="motion-bar b-spring"></div></div><div class="motion-dur">FAB · PR</div></div>
+  </div>
+</div>
+</body>
+</html>

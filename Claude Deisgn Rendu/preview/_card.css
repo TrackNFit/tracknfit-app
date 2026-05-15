@@ -1,0 +1,78 @@
+/* Preview card shell — used by every card in /preview */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--tnf-bg);
+  color: var(--tnf-fg-1);
+  font-family: var(--tnf-font-sans);
+  min-height: 100vh;
+}
+.tnf-card-pad {
+  padding: 20px 24px;
+}
+.tnf-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tnf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tnf-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tnf-swatch-chip {
+  width: 100%;
+  height: 56px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.tnf-swatch-chip.ring {
+  box-shadow: inset 0 0 0 1px rgba(10,10,11,0.06);
+}
+.tnf-swatch-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tnf-fg-3);
+  line-height: 1.2;
+}
+.tnf-swatch-val {
+  font-family: var(--tnf-font-mono);
+  font-size: 11px;
+  color: var(--tnf-fg-4);
+  letter-spacing: -0.01em;
+}
+.tnf-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.tnf-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.tnf-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.tnf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.tnf-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
