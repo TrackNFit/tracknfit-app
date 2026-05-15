@@ -46,7 +46,7 @@ export const ShoppingListScreen: React.FC = () => {
                       width: 22, height: 22, borderRadius: 6,
                       background: on ? 'var(--tnf-success)' : 'transparent',
                       border: on ? '0' : '1.5px solid var(--tnf-fg-5)',
-                      display: 'grid', placeItems: 'center', color: '#fff',
+                      display: 'grid', placeItems: 'center', color: 'var(--tnf-fg-on-accent)',
                     }}>{on && <IconCheck size={14} stroke={3}/>}</div>
                     <div style={{ fontSize: 14, fontWeight: 500 }}>{it}</div>
                   </button>

@@ -132,12 +132,12 @@ export const NutritionScreen: React.FC = () => {
 
         {/* AI suggestion */}
         <Card style={{
-          background: 'var(--tnf-gradient-soft)', boxShadow: 'inset 0 0 0 1px rgba(255,45,85,0.10)',
+          background: 'var(--tnf-gradient-soft)', boxShadow: 'var(--tnf-ring-accent)',
         }} onClick={() => openSheet('ai_coach')}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 36, height: 36, borderRadius: 10,
-              background: 'var(--tnf-gradient-perf)', color: '#fff',
+              background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
               display: 'grid', placeItems: 'center',
             }}><IconSparkles size={18}/></div>
             <div style={{ flex: 1 }}>
@@ -151,7 +151,7 @@ export const NutritionScreen: React.FC = () => {
         {/* Shopping list */}
         <ButtonTonal full onClick={() => premium ? navigate('shopping_list') : openSheet('paywall')}>
           {t('nutrition.shopping_list')}
-          {!premium && <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 700, background: 'var(--tnf-gradient-perf)', color: '#fff', padding: '2px 6px', borderRadius: 4 }}>PRO</span>}
+          {!premium && <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 700, background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)', padding: '2px 6px', borderRadius: 4 }}>PRO</span>}
         </ButtonTonal>
       </div>
     </div>

@@ -199,7 +199,7 @@ const ChoiceRow: React.FC<{ children: React.ReactNode; on: boolean; onClick: () 
       background: on ? 'var(--tnf-brand-red)' : 'transparent',
       display: 'grid', placeItems: 'center',
     }}>
-      {on && <span style={{ color: '#fff', fontSize: 13, fontWeight: 800 }}>✓</span>}
+      {on && <span style={{ color: 'var(--tnf-fg-on-accent)', fontSize: 13, fontWeight: 800 }}>✓</span>}
     </div>
     <span style={{ flex: 1 }}>{children}</span>
   </button>

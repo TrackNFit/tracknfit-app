@@ -105,7 +105,7 @@ export const ExercisePickerScreen: React.FC = () => {
                 </div>
                 <span style={{
                   width: 30, height: 30, borderRadius: '50%',
-                  background: 'var(--tnf-gradient-perf)', color: '#fff',
+                  background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
                   display: 'grid', placeItems: 'center',
                 }}><IconPlus size={16} stroke={2.5}/></span>
               </button>

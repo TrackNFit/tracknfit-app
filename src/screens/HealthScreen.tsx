@@ -33,7 +33,7 @@ export const HealthScreen: React.FC = () => {
         trailing={
           <button onClick={() => setShowForm(true)} className="tnf-press" style={{
             width: 40, height: 40, borderRadius: '50%', border: 0,
-            background: 'var(--tnf-gradient-perf)', color: '#fff',
+            background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
             display: 'grid', placeItems: 'center', boxShadow: 'var(--tnf-shadow-accent)',
           }}><IconPlus size={20} stroke={2.5}/></button>
         }

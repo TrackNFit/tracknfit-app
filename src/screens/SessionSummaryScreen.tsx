@@ -47,7 +47,7 @@ export const SessionSummaryScreen: React.FC<{ params?: Record<string, unknown> }
         {session.pr_count > 0 && (
           <Card style={{
             marginTop: 16, padding: 22,
-            background: 'var(--tnf-gradient-perf)', color: '#fff',
+            background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
             position: 'relative', overflow: 'hidden',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -61,7 +61,7 @@ export const SessionSummaryScreen: React.FC<{ params?: Record<string, unknown> }
               <div style={{ fontSize: 16, opacity: 0.85 }}>kg × 5</div>
             </div>
             <div style={{ marginTop: 6, fontSize: 14, opacity: 0.85 }}>Développé couché · +7.5 kg</div>
-            <div style={{ position: 'absolute', right: -30, top: -30, width: 140, height: 140, borderRadius: '50%', background: 'rgba(255,255,255,0.10)' }}/>
+            <div aria-hidden style={{ position: 'absolute', right: -30, top: -30, width: 140, height: 140, borderRadius: '50%', background: 'var(--tnf-overlay-light-10)' }}/>
           </Card>
         )}
 
@@ -94,12 +94,12 @@ export const SessionSummaryScreen: React.FC<{ params?: Record<string, unknown> }
         <Card onClick={() => openSheet('ai_coach')} style={{
           marginTop: 14, padding: 18,
           background: 'var(--tnf-gradient-soft)',
-          boxShadow: 'inset 0 0 0 1px rgba(255,45,85,0.10)',
+          boxShadow: 'var(--tnf-ring-accent)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{
               width: 40, height: 40, borderRadius: 12,
-              background: 'var(--tnf-gradient-perf)', color: '#fff',
+              background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
               display: 'grid', placeItems: 'center',
             }}><IconSparkles size={20}/></div>
             <div style={{ flex: 1 }}>

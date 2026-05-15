@@ -33,7 +33,7 @@ export const AiCoachScreen: React.FC = () => {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '6px 10px', borderRadius: 999,
-            background: 'rgba(52,199,89,0.14)', color: '#1E8F3C',
+            background: 'var(--tnf-success-soft)', color: 'var(--tnf-success-fg)',
             fontSize: 11, fontWeight: 700, letterSpacing: '0.02em',
           }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--tnf-success)' }}/>
@@ -90,7 +90,7 @@ export const AiCoachScreen: React.FC = () => {
                   <button onClick={() => applyTool(m.id, idx)} className="tnf-press" style={{
                     flex: 1, padding: '8px 12px', borderRadius: 10, border: 0,
                     background: tc.status === 'applied' ? 'var(--tnf-success)' : 'var(--tnf-fg-1)',
-                    color: '#fff', fontSize: 12, fontWeight: 600,
+                    color: 'var(--tnf-bg)', fontSize: 12, fontWeight: 600,
                   }}>{tc.status === 'applied' ? 'Appliqué' : t('ai.apply')}</button>
                   <button className="tnf-press" style={{
                     flex: 1, padding: '8px 12px', borderRadius: 10, border: 0,
@@ -125,7 +125,7 @@ export const AiCoachScreen: React.FC = () => {
           <button onClick={send} className="tnf-press" style={{
             width: 36, height: 36, borderRadius: '50%', border: 0, flexShrink: 0,
             background: draft.trim() ? 'var(--tnf-gradient-perf)' : 'var(--tnf-surface-3)',
-            color: '#fff', display: 'grid', placeItems: 'center',
+            color: 'var(--tnf-fg-on-accent)', display: 'grid', placeItems: 'center',
           }}><IconSend size={16}/></button>
         </div>
       </div>

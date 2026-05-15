@@ -28,6 +28,39 @@
   --tnf-surface-inverse:  #0A0A0B;
   --tnf-scrim:            rgba(10,10,11,0.45);
 
+  /* Chrome materials (translucent surfaces — tab bar, scrolled nav, floating pills) */
+  --tnf-glass-bg:         rgba(255,255,255,0.78);
+  --tnf-glass-bg-strong:  rgba(255,255,255,0.92);
+  --tnf-glass-border:     rgba(10,10,11,0.06);
+
+  /* Dark hero card (used on light bg for accent contrast; elevated in dark theme) */
+  --tnf-card-dark-bg:     #0A0A0B;
+  --tnf-fg-on-dark:       #FFFFFF;
+  --tnf-fg-on-dark-soft:  rgba(255,255,255,0.70);
+  --tnf-fg-on-dark-mute:  rgba(255,255,255,0.50);
+  --tnf-overlay-light-10: rgba(255,255,255,0.10);
+  --tnf-overlay-light-08: rgba(255,255,255,0.08);
+  --tnf-overlay-light-30: rgba(255,255,255,0.30);
+  --tnf-overlay-dark-fade: linear-gradient(180deg, rgba(10,10,11,0) 0%, #0A0A0B 30%);
+
+  /* Soft chip foregrounds (text on success-soft / danger-soft / etc.) */
+  --tnf-success-fg:       #1E8F3C;
+  --tnf-danger-fg:        #C8261D;
+  --tnf-info-fg:          #0260C8;
+  --tnf-warning-fg:       #A56000;
+  --tnf-purple-fg:        #3F3DC4;
+  --tnf-purple-soft:      rgba(94,92,230,0.14);
+
+  /* Set-type chip colors (used by ActiveSessionScreen) */
+  --tnf-set-dropset-bg:   rgba(94,92,230,0.14);
+  --tnf-set-dropset-fg:   #3F3DC4;
+  --tnf-set-superset-bg:  rgba(10,132,255,0.12);
+  --tnf-set-superset-fg:  #0260C8;
+  --tnf-set-amrap-bg:     rgba(255,45,85,0.10);
+  --tnf-set-amrap-fg:     #FF2D55;
+  --tnf-set-timed-bg:     rgba(52,199,89,0.14);
+  --tnf-set-timed-fg:     #1E8F3C;
+
   /* Foreground */
   --tnf-fg-1:             #0A0A0B;
   --tnf-fg-2:             #1F1F22;
@@ -88,6 +121,9 @@
   --tnf-shadow-xl:        0 24px 80px rgba(10,10,11,0.14);
   --tnf-shadow-accent:    0 12px 32px rgba(255,45,85,0.28);
   --tnf-shadow-inset:     inset 0 0 0 1px rgba(10,10,11,0.05);
+  --tnf-ring-accent:      inset 0 0 0 1px rgba(255,45,85,0.10);
+  --tnf-halo-accent:      radial-gradient(circle, rgba(255,45,85,0.32), transparent 65%);
+  --tnf-halo-warm:        radial-gradient(circle, rgba(255,138,26,0.22), transparent 70%);
   --sh-1:                 var(--tnf-shadow-sm);
   --sh-2:                 var(--tnf-shadow-md);
   --sh-3:                 var(--tnf-shadow-lg);
@@ -150,6 +186,37 @@
   --tnf-surface-inverse:  #FFFFFF;
   --tnf-scrim:            rgba(0,0,0,0.6);
 
+  --tnf-glass-bg:         rgba(10,10,11,0.62);
+  --tnf-glass-bg-strong:  rgba(10,10,11,0.82);
+  --tnf-glass-border:     rgba(255,255,255,0.06);
+
+  /* On dark theme the hero card needs to be slightly elevated to read above #000 */
+  --tnf-card-dark-bg:     #18181B;
+  --tnf-fg-on-dark:       #FFFFFF;
+  --tnf-fg-on-dark-soft:  rgba(255,255,255,0.72);
+  --tnf-fg-on-dark-mute:  rgba(255,255,255,0.52);
+  --tnf-overlay-light-10: rgba(255,255,255,0.10);
+  --tnf-overlay-light-08: rgba(255,255,255,0.08);
+  --tnf-overlay-light-30: rgba(255,255,255,0.30);
+  --tnf-overlay-dark-fade: linear-gradient(180deg, rgba(24,24,27,0) 0%, #18181B 30%);
+
+  /* Soft-chip foregrounds — lighter shades for dark-mode chip readability */
+  --tnf-success-fg:       #5BD37A;
+  --tnf-danger-fg:        #FF6961;
+  --tnf-info-fg:          #4DA3FF;
+  --tnf-warning-fg:       #FFBE5C;
+  --tnf-purple-fg:        #9D9CF4;
+  --tnf-purple-soft:      rgba(94,92,230,0.20);
+
+  --tnf-set-dropset-bg:   rgba(94,92,230,0.20);
+  --tnf-set-dropset-fg:   #9D9CF4;
+  --tnf-set-superset-bg:  rgba(10,132,255,0.18);
+  --tnf-set-superset-fg:  #4DA3FF;
+  --tnf-set-amrap-bg:     rgba(255,45,85,0.16);
+  --tnf-set-amrap-fg:     #FF7593;
+  --tnf-set-timed-bg:     rgba(52,199,89,0.20);
+  --tnf-set-timed-fg:     #5BD37A;
+
   --tnf-fg-1:             #FFFFFF;
   --tnf-fg-2:             #EDEDF0;
   --tnf-fg-3:             #A5A5AA;
@@ -177,6 +244,9 @@
   --tnf-shadow-lg:        0 16px 56px rgba(0,0,0,0.65);
   --tnf-shadow-xl:        0 24px 96px rgba(0,0,0,0.75);
   --tnf-shadow-accent:    0 12px 36px rgba(255,45,85,0.40);
+  --tnf-ring-accent:      inset 0 0 0 1px rgba(255,45,85,0.22);
+  --tnf-halo-accent:      radial-gradient(circle, rgba(255,45,85,0.40), transparent 65%);
+  --tnf-halo-warm:        radial-gradient(circle, rgba(255,138,26,0.28), transparent 70%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -185,6 +255,21 @@
     --tnf-bg: #000000; --tnf-bg-elevated: #0E0E10;
     --tnf-surface-1: #141417; --tnf-surface-2: #1C1C1F; --tnf-surface-3: #26262A;
     --tnf-surface-inverse: #FFFFFF; --tnf-scrim: rgba(0,0,0,0.6);
+    --tnf-glass-bg: rgba(10,10,11,0.62); --tnf-glass-bg-strong: rgba(10,10,11,0.82);
+    --tnf-glass-border: rgba(255,255,255,0.06); --tnf-card-dark-bg: #18181B;
+    --tnf-fg-on-dark: #FFFFFF; --tnf-fg-on-dark-soft: rgba(255,255,255,0.72);
+    --tnf-fg-on-dark-mute: rgba(255,255,255,0.52);
+    --tnf-overlay-light-10: rgba(255,255,255,0.10);
+    --tnf-overlay-light-08: rgba(255,255,255,0.08);
+    --tnf-overlay-light-30: rgba(255,255,255,0.30);
+    --tnf-overlay-dark-fade: linear-gradient(180deg, rgba(24,24,27,0) 0%, #18181B 30%);
+    --tnf-success-fg: #5BD37A; --tnf-danger-fg: #FF6961;
+    --tnf-info-fg: #4DA3FF; --tnf-warning-fg: #FFBE5C;
+    --tnf-purple-fg: #9D9CF4; --tnf-purple-soft: rgba(94,92,230,0.20);
+    --tnf-set-dropset-bg: rgba(94,92,230,0.20); --tnf-set-dropset-fg: #9D9CF4;
+    --tnf-set-superset-bg: rgba(10,132,255,0.18); --tnf-set-superset-fg: #4DA3FF;
+    --tnf-set-amrap-bg: rgba(255,45,85,0.16); --tnf-set-amrap-fg: #FF7593;
+    --tnf-set-timed-bg: rgba(52,199,89,0.20); --tnf-set-timed-fg: #5BD37A;
     --tnf-fg-1: #FFFFFF; --tnf-fg-2: #EDEDF0; --tnf-fg-3: #A5A5AA;
     --tnf-fg-4: #7A7A80; --tnf-fg-5: #5A5A60; --tnf-fg-on-inverse: #0A0A0B;
     --tnf-border-1: rgba(255,255,255,0.06); --tnf-border-2: rgba(255,255,255,0.10);
@@ -196,6 +281,9 @@
     --tnf-shadow-md: 0 8px 28px rgba(0,0,0,0.55);
     --tnf-shadow-lg: 0 16px 56px rgba(0,0,0,0.65);
     --tnf-shadow-accent: 0 12px 36px rgba(255,45,85,0.40);
+    --tnf-ring-accent: inset 0 0 0 1px rgba(255,45,85,0.22);
+    --tnf-halo-accent: radial-gradient(circle, rgba(255,45,85,0.40), transparent 65%);
+    --tnf-halo-warm: radial-gradient(circle, rgba(255,138,26,0.28), transparent 70%);
   }
 }
 

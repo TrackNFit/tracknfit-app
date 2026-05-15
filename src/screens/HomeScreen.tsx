@@ -48,15 +48,15 @@ export const HomeScreen: React.FC = () => {
               <Eyebrow dark>{t('home.last_session')} · HIER</Eyebrow>
               {last.pr_count > 0 && <Badge tone="pr">+{last.pr_count} PR</Badge>}
             </div>
-            <h2 style={{ marginTop: 10, color: '#fff' }}>{last.title} · {Math.round(last.duration_s / 60)} min</h2>
+            <h2 style={{ marginTop: 10, color: 'var(--tnf-fg-on-dark)' }}>{last.title} · {Math.round(last.duration_s / 60)} min</h2>
             <div style={{
               display: 'flex', gap: 18, marginTop: 14,
               fontFamily: 'var(--tnf-font-mono)', fontSize: 13,
-              color: 'rgba(255,255,255,0.7)',
+              color: 'var(--tnf-fg-on-dark-soft)',
             }}>
-              <div><span style={{ color: '#fff', fontWeight: 600 }}>{last.total_volume_kg}</span> kg</div>
-              <div><span style={{ color: '#fff', fontWeight: 600 }}>{last.exercises.reduce((n, e) => n + e.sets.length, 0)}</span> séries</div>
-              <div><span style={{ color: '#fff', fontWeight: 600 }}>{last.exercises.length}</span> exos</div>
+              <div><span style={{ color: 'var(--tnf-fg-on-dark)', fontWeight: 600 }}>{last.total_volume_kg}</span> kg</div>
+              <div><span style={{ color: 'var(--tnf-fg-on-dark)', fontWeight: 600 }}>{last.exercises.reduce((n, e) => n + e.sets.length, 0)}</span> séries</div>
+              <div><span style={{ color: 'var(--tnf-fg-on-dark)', fontWeight: 600 }}>{last.exercises.length}</span> exos</div>
             </div>
           </Card>
         ) : (
@@ -110,13 +110,13 @@ export const HomeScreen: React.FC = () => {
         <Card onClick={() => openSheet('ai_coach')} style={{
           padding: 18,
           background: 'var(--tnf-gradient-soft)',
-          boxShadow: 'inset 0 0 0 1px rgba(255,45,85,0.10)',
+          boxShadow: 'var(--tnf-ring-accent)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{
               width: 40, height: 40, borderRadius: 12,
-              background: 'var(--tnf-gradient-perf)', color: '#fff',
-              display: 'grid', placeItems: 'center', boxShadow: '0 8px 20px rgba(255,45,85,0.30)',
+              background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
+              display: 'grid', placeItems: 'center', boxShadow: 'var(--tnf-shadow-accent)',
             }}><IconSparkles size={20}/></div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 700 }}>Ton genou droit a 3 alertes</div>
@@ -134,7 +134,7 @@ export const HomeScreen: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{
               width: 44, height: 44, borderRadius: 12,
-              background: 'rgba(255,45,85,0.10)', color: 'var(--tnf-brand-red)',
+              background: 'var(--tnf-set-amrap-bg)', color: 'var(--tnf-brand-red)',
               display: 'grid', placeItems: 'center',
             }}><IconFlame size={22}/></div>
             <div style={{ flex: 1 }}>

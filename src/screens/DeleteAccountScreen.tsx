@@ -16,7 +16,7 @@ export const DeleteAccountScreen: React.FC = () => {
       <ScreenHeader title={t('settings.delete_title')} eyebrow="ZONE DANGER" back={goBack}/>
 
       <div style={{ padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <Card style={{ background: 'rgba(255,59,48,0.08)', boxShadow: 'inset 0 0 0 1px rgba(255,59,48,0.20)' }}>
+        <Card style={{ background: 'var(--tnf-danger-soft)', boxShadow: 'inset 0 0 0 1px var(--tnf-danger-soft)' }}>
           <h3 style={{ color: 'var(--tnf-danger)' }}>Cette action est définitive.</h3>
           <p style={{ marginTop: 10, fontSize: 14, color: 'var(--tnf-fg-2)', lineHeight: 1.5 }}>
             {t('settings.delete_warn')}

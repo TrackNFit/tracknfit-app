@@ -80,7 +80,7 @@ export const SocialScreen: React.FC = () => {
                 <div style={{
                   width: 32, height: 32, borderRadius: '50%',
                   background: b.unlocked_at ? 'var(--tnf-gradient-perf)' : 'var(--tnf-surface-3)',
-                  display: 'grid', placeItems: 'center', color: '#fff',
+                  display: 'grid', placeItems: 'center', color: 'var(--tnf-fg-on-accent)',
                 }}><IconFlame size={16}/></div>
                 <div style={{ fontSize: 10, fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}>
                   {b.name.length > 12 ? b.name.slice(0, 11) + '…' : b.name}

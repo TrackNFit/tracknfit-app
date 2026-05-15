@@ -89,6 +89,10 @@ export function AppRouter() {
   const isOnline = useStore((s) => s.isOnline);
   const top = stack[stack.length - 1];
   const onTabRoute = tabRoutes.includes(top.name);
+  const prevName = React.useRef<RouteName>(top.name);
+  const prevIsTab = tabRoutes.includes(prevName.current);
+  const transition: 'fade' | 'push' = (prevIsTab && onTabRoute) ? 'fade' : 'push';
+  React.useEffect(() => { prevName.current = top.name; }, [top.name]);
 
   return (
     <ErrorBoundary>
@@ -98,7 +102,7 @@ export function AppRouter() {
         overflow: 'hidden',
       }}>
         {/* Page stack — only render the current one; iOS-like simplicity for prototype. */}
-        <PageFrame key={top.ts + top.name} frame={top} />
+        <PageFrame key={top.ts + top.name} frame={top} transition={transition} />
 
         {/* Offline banner */}
         {!isOnline && <OfflineBanner />}
@@ -118,13 +122,13 @@ export function AppRouter() {
   );
 }
 
-function PageFrame({ frame }: { frame: RouteFrame }) {
+function PageFrame({ frame, transition }: { frame: RouteFrame; transition: 'fade' | 'push' }) {
   const Screen = screens[frame.name] || NotFoundScreen;
   return (
-    <div className="tnf-page-enter" style={{
+    <div className={transition === 'fade' ? 'tnf-fade-in' : 'tnf-page-enter'} style={{
       position: 'absolute', inset: 0,
       background: 'var(--tnf-bg)', overflow: 'hidden',
-      willChange: 'transform',
+      willChange: 'transform, opacity',
     }}>
       <Screen params={frame.params} />
     </div>
@@ -135,10 +139,15 @@ function OfflineBanner() {
   return (
     <div style={{
       position: 'absolute',
-      top: 'calc(var(--tnf-safe-top) + 4px)', left: 12, right: 12,
-      padding: '8px 14px', borderRadius: 999,
-      background: 'rgba(10,10,11,0.92)', backdropFilter: 'blur(20px)',
-      color: '#fff', fontSize: 12, fontWeight: 600, textAlign: 'center',
+      top: 'calc(var(--tnf-safe-top) + 6px)', left: 12, right: 12,
+      padding: '9px 16px', borderRadius: 999,
+      background: 'var(--tnf-glass-bg-strong)',
+      backdropFilter: 'blur(24px) saturate(180%)',
+      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+      color: 'var(--tnf-fg-1)', fontSize: 12, fontWeight: 600, textAlign: 'center',
+      letterSpacing: '-0.005em',
+      boxShadow: 'var(--tnf-shadow-sm)',
+      border: '0.5px solid var(--tnf-glass-border)',
       zIndex: 80,
     }}>Hors-ligne · les données sont sauvegardées localement</div>
   );

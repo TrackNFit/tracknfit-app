@@ -42,7 +42,7 @@ function btnBase(size: 'sm' | 'md' | 'lg', full?: boolean, disabled?: boolean): 
 export const Button: React.FC<BtnCommon> = ({ children, onClick, full, disabled, leading, trailing, size = 'md', style, type }) => (
   <button type={type || 'button'} onClick={onClick} className="tnf-press" style={{
     ...btnBase(size, full, disabled),
-    background: 'var(--tnf-gradient-perf)', color: '#fff',
+    background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
     boxShadow: 'var(--tnf-shadow-accent)',
     border: 0, ...style,
   }}>{leading}{children}{trailing}</button>
@@ -75,7 +75,7 @@ export const ButtonInverse: React.FC<BtnCommon> = ({ children, onClick, full, di
 export const ButtonDanger: React.FC<BtnCommon> = ({ children, onClick, full, disabled, leading, trailing, size = 'md', style, type }) => (
   <button type={type || 'button'} onClick={onClick} className="tnf-press" style={{
     ...btnBase(size, full, disabled),
-    background: 'var(--tnf-danger)', color: '#fff', border: 0,
+    background: 'var(--tnf-danger)', color: 'var(--tnf-fg-on-accent)', border: 0,
     ...style,
   }}>{leading}{children}{trailing}</button>
 );
@@ -97,8 +97,8 @@ export const IconButton: React.FC<{ children: React.ReactNode; onClick?: () => v
 export const Card: React.FC<{ children: React.ReactNode; dark?: boolean; onClick?: () => void; style?: React.CSSProperties }>
 = ({ children, dark, onClick, style }) => (
   <div onClick={onClick} className={onClick ? 'tnf-press' : ''} style={{
-    background: dark ? '#0A0A0B' : 'var(--tnf-surface-1)',
-    color: dark ? '#fff' : 'var(--tnf-fg-1)',
+    background: dark ? 'var(--tnf-card-dark-bg)' : 'var(--tnf-surface-1)',
+    color: dark ? 'var(--tnf-fg-on-dark)' : 'var(--tnf-fg-1)',
     borderRadius: 18, padding: 20,
     boxShadow: 'var(--tnf-shadow-md)',
     ...style,
@@ -110,7 +110,7 @@ export const Card: React.FC<{ children: React.ReactNode; dark?: boolean; onClick
 // ============================================================
 export const Eyebrow: React.FC<{ children: React.ReactNode; dark?: boolean; style?: React.CSSProperties }>
 = ({ children, dark, style }) => (
-  <div className="tnf-eyebrow" style={{ color: dark ? 'rgba(255,255,255,0.6)' : undefined, ...style }}>{children}</div>
+  <div className="tnf-eyebrow" style={{ color: dark ? 'var(--tnf-fg-on-dark-soft)' : undefined, ...style }}>{children}</div>
 );
 
 export const StatBlock: React.FC<{ value: React.ReactNode; unit?: string; eyebrow?: string; delta?: string; deltaTone?: 'success'|'danger'|'info'|'neutral'; size?: 'sm'|'md'|'lg' }>
@@ -153,13 +153,13 @@ export type BadgeTone = 'pr' | 'success' | 'danger' | 'info' | 'warning' | 'neut
 export const Badge: React.FC<{ tone?: BadgeTone; children: React.ReactNode; style?: React.CSSProperties }>
 = ({ tone = 'neutral', children, style }) => {
   const map: Record<BadgeTone, React.CSSProperties> = {
-    pr:      { background: 'var(--tnf-gradient-perf)', color: '#fff' },
-    success: { background: 'rgba(52,199,89,0.14)',  color: '#1E8F3C' },
-    danger:  { background: 'rgba(255,59,48,0.12)',  color: '#C8261D' },
-    info:    { background: 'rgba(10,132,255,0.12)', color: '#0260C8' },
-    warning: { background: 'rgba(255,159,10,0.16)', color: '#A56000' },
-    neutral: { background: 'var(--tnf-surface-2)',  color: 'var(--tnf-fg-2)' },
-    live:    { background: 'rgba(255,45,85,0.12)',  color: '#FF2D55' },
+    pr:      { background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)' },
+    success: { background: 'var(--tnf-success-soft)',  color: 'var(--tnf-success-fg)' },
+    danger:  { background: 'var(--tnf-danger-soft)',   color: 'var(--tnf-danger-fg)' },
+    info:    { background: 'var(--tnf-info-soft)',     color: 'var(--tnf-info-fg)' },
+    warning: { background: 'var(--tnf-warning-soft)',  color: 'var(--tnf-warning-fg)' },
+    neutral: { background: 'var(--tnf-surface-2)',     color: 'var(--tnf-fg-2)' },
+    live:    { background: 'var(--tnf-set-amrap-bg)',  color: 'var(--tnf-brand-red)' },
   };
   return <span style={{
     display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -189,7 +189,7 @@ export function Segmented<T extends string>({ options, value, onChange }: {
             background: on ? 'var(--tnf-bg)' : 'transparent',
             color: on ? 'var(--tnf-fg-1)' : 'var(--tnf-fg-3)',
             fontSize: 13, fontWeight: 600, border: 0,
-            boxShadow: on ? '0 1px 2px rgba(10,10,11,0.08)' : 'none',
+            boxShadow: on ? 'var(--tnf-shadow-sm)' : 'none',
           }}>{o.label}</button>
         );
       })}
@@ -209,8 +209,8 @@ export const Switch: React.FC<{ checked: boolean; onChange: (b: boolean) => void
   }}>
     <span style={{
       position: 'absolute', top: 2, left: checked ? 22 : 2,
-      width: 27, height: 27, borderRadius: '50%', background: '#fff',
-      boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
+      width: 27, height: 27, borderRadius: '50%', background: 'var(--tnf-fg-on-accent)',
+      boxShadow: 'var(--tnf-shadow-sm)',
       transition: 'left var(--tnf-dur-base) var(--tnf-ease-ios)',
     }}/>
   </button>
@@ -371,7 +371,7 @@ export const BottomSheet: React.FC<{
       transform: open ? 'translateY(0)' : 'translateY(100%)',
       transition: 'transform var(--tnf-dur-slow) var(--tnf-ease-ios)',
       display: 'flex', flexDirection: 'column',
-      boxShadow: '0 -16px 48px rgba(10,10,11,0.18)',
+      boxShadow: 'var(--tnf-shadow-lg)',
       overflow: 'hidden',
     }}>
       {!hideHandle && !fullScreen && (
@@ -449,7 +449,7 @@ export const Avatar: React.FC<{ initials: string; size?: number; gradient?: bool
   <div style={{
     width: size, height: size, borderRadius: '50%',
     background: gradient ? 'var(--tnf-gradient-perf)' : 'var(--tnf-surface-2)',
-    color: gradient ? '#fff' : 'var(--tnf-fg-2)',
+    color: gradient ? 'var(--tnf-fg-on-accent)' : 'var(--tnf-fg-2)',
     display: 'grid', placeItems: 'center',
     fontWeight: 800, fontSize: size * 0.36, fontFamily: 'var(--tnf-font-sans)',
     letterSpacing: '-0.01em',

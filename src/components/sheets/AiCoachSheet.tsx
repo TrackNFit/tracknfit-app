@@ -34,9 +34,9 @@ export const AiCoachSheet: React.FC = () => {
       <div style={{ padding: '8px 20px 14px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{
           width: 36, height: 36, borderRadius: 12,
-          background: 'var(--tnf-gradient-perf)', color: '#fff',
+          background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
           display: 'grid', placeItems: 'center',
-          boxShadow: '0 6px 16px rgba(255,45,85,0.30)',
+          boxShadow: 'var(--tnf-shadow-accent)',
         }}><IconSparkles size={18}/></div>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 15, fontWeight: 700 }}>{t('ai.title')}</div>
@@ -77,7 +77,7 @@ export const AiCoachSheet: React.FC = () => {
                   <button onClick={() => applyTool(m.id, idx)} className="tnf-press" style={{
                     flex: 1, padding: '8px 12px', borderRadius: 10, border: 0,
                     background: tc.status === 'applied' ? 'var(--tnf-success)' : 'var(--tnf-fg-1)',
-                    color: '#fff', fontSize: 12, fontWeight: 600,
+                    color: 'var(--tnf-bg)', fontSize: 12, fontWeight: 600,
                   }}>{tc.status === 'applied' ? 'Appliqué' : t('ai.apply')}</button>
                   <button className="tnf-press" style={{
                     flex: 1, padding: '8px 12px', borderRadius: 10, border: 0,
@@ -114,7 +114,7 @@ export const AiCoachSheet: React.FC = () => {
           <button onClick={send} className="tnf-press" style={{
             width: 36, height: 36, borderRadius: '50%', border: 0,
             background: draft.trim() ? 'var(--tnf-gradient-perf)' : 'var(--tnf-surface-3)',
-            color: '#fff', display: 'grid', placeItems: 'center',
+            color: 'var(--tnf-fg-on-accent)', display: 'grid', placeItems: 'center',
             flexShrink: 0,
           }}><IconSend size={16}/></button>
         </div>

@@ -59,7 +59,7 @@ export const ProfileLoaderScreen: React.FC = () => {
               <div style={{
                 width: 22, height: 22, borderRadius: '50%',
                 background: done ? 'var(--tnf-success)' : 'var(--tnf-surface-3)',
-                display: 'grid', placeItems: 'center', color: '#fff',
+                display: 'grid', placeItems: 'center', color: 'var(--tnf-fg-on-accent)',
                 fontSize: 12, fontWeight: 800,
                 transition: 'background var(--tnf-dur-base)',
               }}>{done ? '✓' : ''}</div>

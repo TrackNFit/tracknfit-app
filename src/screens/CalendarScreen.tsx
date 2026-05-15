@@ -79,8 +79,8 @@ export const CalendarScreen: React.FC = () => {
                   fontFamily: 'var(--tnf-font-mono)', fontSize: 13, fontWeight: 600, position: 'relative',
                 }}>
                   {d}
-                  {sess && <div style={{ width: 4, height: 4, borderRadius: '50%', background: isToday ? '#fff' : sessionColors[sess.type] || 'var(--tnf-fg-3)', marginTop: 2 }}/>}
-                  {hasPhoto && <div style={{ position: 'absolute', bottom: 4, right: 4, width: 5, height: 5, borderRadius: '50%', background: isToday ? '#fff' : 'var(--tnf-info)' }}/>}
+                  {sess && <div style={{ width: 4, height: 4, borderRadius: '50%', background: isToday ? 'var(--tnf-bg)' : sessionColors[sess.type] || 'var(--tnf-fg-3)', marginTop: 2 }}/>}
+                  {hasPhoto && <div style={{ position: 'absolute', bottom: 4, right: 4, width: 5, height: 5, borderRadius: '50%', background: isToday ? 'var(--tnf-bg)' : 'var(--tnf-info)' }}/>}
                 </button>
               );
             })}

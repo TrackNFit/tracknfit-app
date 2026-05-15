@@ -26,19 +26,19 @@ const SET_TYPES: { id: SetType; label_key: string }[] = [
 ];
 
 const SET_TAG_COLOR: Record<SetType, { bg: string; fg: string }> = {
-  warmup:     { bg: 'var(--tnf-warning-soft)', fg: '#A56000' },
-  normal:     { bg: 'var(--tnf-surface-2)', fg: 'var(--tnf-fg-3)' },
-  dropset:    { bg: 'rgba(94,92,230,0.14)', fg: '#3F3DC4' },
-  superset:   { bg: 'rgba(10,132,255,0.12)', fg: '#0260C8' },
-  giantset:   { bg: 'rgba(10,132,255,0.12)', fg: '#0260C8' },
-  triset:     { bg: 'rgba(10,132,255,0.12)', fg: '#0260C8' },
-  amrap:      { bg: 'rgba(255,45,85,0.10)', fg: 'var(--tnf-brand-red)' },
-  failure:    { bg: 'rgba(255,45,85,0.10)', fg: 'var(--tnf-brand-red)' },
-  tempo:      { bg: 'var(--tnf-surface-2)', fg: 'var(--tnf-fg-1)' },
-  paused:     { bg: 'var(--tnf-surface-2)', fg: 'var(--tnf-fg-1)' },
-  unilateral: { bg: 'var(--tnf-surface-2)', fg: 'var(--tnf-fg-1)' },
-  timed:      { bg: 'rgba(52,199,89,0.14)', fg: '#1E8F3C' },
-  circuit:    { bg: 'rgba(52,199,89,0.14)', fg: '#1E8F3C' },
+  warmup:     { bg: 'var(--tnf-warning-soft)',    fg: 'var(--tnf-warning-fg)' },
+  normal:     { bg: 'var(--tnf-surface-2)',       fg: 'var(--tnf-fg-3)' },
+  dropset:    { bg: 'var(--tnf-set-dropset-bg)',  fg: 'var(--tnf-set-dropset-fg)' },
+  superset:   { bg: 'var(--tnf-set-superset-bg)', fg: 'var(--tnf-set-superset-fg)' },
+  giantset:   { bg: 'var(--tnf-set-superset-bg)', fg: 'var(--tnf-set-superset-fg)' },
+  triset:     { bg: 'var(--tnf-set-superset-bg)', fg: 'var(--tnf-set-superset-fg)' },
+  amrap:      { bg: 'var(--tnf-set-amrap-bg)',    fg: 'var(--tnf-brand-red)' },
+  failure:    { bg: 'var(--tnf-set-amrap-bg)',    fg: 'var(--tnf-brand-red)' },
+  tempo:      { bg: 'var(--tnf-surface-2)',       fg: 'var(--tnf-fg-1)' },
+  paused:     { bg: 'var(--tnf-surface-2)',       fg: 'var(--tnf-fg-1)' },
+  unilateral: { bg: 'var(--tnf-surface-2)',       fg: 'var(--tnf-fg-1)' },
+  timed:      { bg: 'var(--tnf-set-timed-bg)',    fg: 'var(--tnf-set-timed-fg)' },
+  circuit:    { bg: 'var(--tnf-set-timed-bg)',    fg: 'var(--tnf-set-timed-fg)' },
 };
 
 function tagLabel(s: SetType): string {
@@ -250,7 +250,7 @@ const SetRow: React.FC<{
       alignItems: 'center', gap: 8,
       padding: '10px 18px',
       borderTop: '0.5px solid var(--tnf-border-1)',
-      background: set.done ? 'rgba(52,199,89,0.05)' : 'transparent',
+      background: set.done ? 'var(--tnf-success-soft)' : 'transparent',
     }}>
       <div style={{ fontFamily: 'var(--tnf-font-mono)', fontSize: 13, fontWeight: 600, color: 'var(--tnf-fg-3)' }}>{idx}</div>
       <button onClick={onTap} className="tnf-press" style={{
@@ -272,7 +272,7 @@ const SetRow: React.FC<{
       <button onClick={onToggle} className="tnf-press" style={{
         width: 28, height: 28, borderRadius: '50%', border: 0,
         background: set.done ? 'var(--tnf-success)' : 'var(--tnf-surface-2)',
-        color: '#fff', display: 'grid', placeItems: 'center',
+        color: 'var(--tnf-fg-on-accent)', display: 'grid', placeItems: 'center',
       }}>{set.done && <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="5 12 10 17 19 7"/></svg>}</button>
     </div>
   );
@@ -319,7 +319,7 @@ const SetEditor: React.FC<{ logId: string; setId: string; onClose: () => void }>
         position: 'absolute', left: 0, right: 0, bottom: 0,
         background: 'var(--tnf-bg-elevated)', borderRadius: '24px 24px 0 0',
         padding: '12px 24px calc(var(--tnf-safe-bottom) + 24px)',
-        boxShadow: '0 -16px 48px rgba(10,10,11,0.18)',
+        boxShadow: 'var(--tnf-shadow-lg)',
         zIndex: 71, maxHeight: '85%', overflowY: 'auto',
         animation: 'tnf-sheet-in 420ms var(--tnf-ease-ios)',
       }}>

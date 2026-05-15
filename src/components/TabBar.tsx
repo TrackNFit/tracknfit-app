@@ -30,10 +30,10 @@ export const TabBar: React.FC = () => {
       paddingLeft: 'calc(var(--tnf-safe-left) + 12px)',
       paddingRight: 'calc(var(--tnf-safe-right) + 12px)',
       display: 'flex', alignItems: 'center', justifyContent: 'space-around',
-      background: 'rgba(255,255,255,0.78)',
+      background: 'var(--tnf-glass-bg)',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-      borderTop: '0.5px solid var(--tnf-border-1)',
+      borderTop: '0.5px solid var(--tnf-glass-border)',
       zIndex: 40,
     }}>
       {tabs.slice(0, 2).map(tab => <TabItem key={tab.id} {...tab} on={current === tab.id} onClick={() => go(tab.id)} />)}
@@ -59,7 +59,7 @@ const TabItem: React.FC<{ label: string; Icon: React.FC<{ size?: number; stroke?
 const FabItem: React.FC<{ onClick: () => void }> = ({ onClick }) => (
   <button onClick={onClick} className="tnf-press" style={{
     width: 56, height: 56, borderRadius: '50%', border: 0,
-    background: 'var(--tnf-gradient-perf)', color: '#fff',
+    background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
     display: 'grid', placeItems: 'center', marginTop: -14,
     boxShadow: 'var(--tnf-shadow-accent)',
     flexShrink: 0,

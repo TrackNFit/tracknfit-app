@@ -38,7 +38,7 @@ export const ProfileScreen: React.FC = () => {
             {!user?.premium && (
               <button onClick={() => openSheet('paywall')} className="tnf-press" style={{
                 padding: '6px 12px', borderRadius: 999, border: 0,
-                background: 'var(--tnf-gradient-perf)', color: '#fff',
+                background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
                 fontSize: 11, fontWeight: 700, letterSpacing: '0.04em',
               }}>PRO</button>
             )}
@@ -65,28 +65,34 @@ export const ProfileScreen: React.FC = () => {
 
         {/* Premium upsell */}
         {!user?.premium && (
-          <Card onClick={() => openSheet('paywall')} style={{
-            padding: 0, background: '#0A0A0B', color: '#fff', overflow: 'hidden', position: 'relative',
+          <Card dark onClick={() => openSheet('paywall')} style={{
+            padding: 0, overflow: 'hidden', position: 'relative',
           }}>
-            <div style={{ padding: 20 }}>
+            <div style={{ padding: 22 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <IconSparkles size={18} style={{ color: '#FF8A1A' }}/>
+                <IconSparkles size={18} style={{ color: 'var(--tnf-brand-orange)' }}/>
                 <Eyebrow dark>TRACKNFIT PRO</Eyebrow>
               </div>
-              <div style={{ fontSize: 20, fontWeight: 700, marginTop: 8, letterSpacing: '-0.018em' }}>Débloque le coach complet.</div>
-              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 4 }}>
+              <div style={{ fontSize: 22, fontWeight: 800, marginTop: 10, letterSpacing: '-0.022em', lineHeight: 1.15 }}>Débloque le coach complet.</div>
+              <div style={{ fontSize: 13, color: 'var(--tnf-fg-on-dark-soft)', marginTop: 6, lineHeight: 1.45 }}>
                 IA, modèles illimités, nutrition, classement amis.
               </div>
               <div style={{
-                marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 6,
-                padding: '8px 14px', borderRadius: 999,
-                background: 'var(--tnf-gradient-perf)', color: '#fff',
-                fontSize: 13, fontWeight: 600,
+                marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '10px 16px', borderRadius: 999,
+                background: 'var(--tnf-gradient-perf)', color: 'var(--tnf-fg-on-accent)',
+                fontSize: 13, fontWeight: 700, letterSpacing: '-0.01em',
+                boxShadow: 'var(--tnf-shadow-accent)',
               }}>À partir de €4.99/mois<IconChevron size={14} stroke={2.5}/></div>
             </div>
-            <div style={{
-              position: 'absolute', right: -40, top: -40, width: 160, height: 160,
-              borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,45,85,0.30), transparent 60%)',
+            <div aria-hidden style={{
+              position: 'absolute', right: -50, top: -50, width: 180, height: 180,
+              borderRadius: '50%', background: 'var(--tnf-halo-accent)',
+              pointerEvents: 'none',
+            }}/>
+            <div aria-hidden style={{
+              position: 'absolute', right: 30, bottom: -60, width: 140, height: 140,
+              borderRadius: '50%', background: 'var(--tnf-halo-warm)',
               pointerEvents: 'none',
             }}/>
           </Card>

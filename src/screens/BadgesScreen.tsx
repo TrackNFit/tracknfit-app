@@ -35,7 +35,7 @@ export const BadgesScreen: React.FC = () => {
               <div style={{
                 width: 48, height: 48, borderRadius: 14,
                 background: unlocked ? 'var(--tnf-gradient-perf)' : 'var(--tnf-surface-3)',
-                display: 'grid', placeItems: 'center', color: '#fff',
+                display: 'grid', placeItems: 'center', color: 'var(--tnf-fg-on-accent)',
               }}><Icon size={22}/></div>
               <div style={{ fontSize: 14, fontWeight: 700, marginTop: 12 }}>{b.name}</div>
               <div style={{ fontSize: 12, color: 'var(--tnf-fg-3)', marginTop: 4, lineHeight: 1.35 }}>
